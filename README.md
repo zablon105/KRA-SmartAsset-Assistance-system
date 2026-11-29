@@ -94,18 +94,6 @@ The repository includes example `.gitignore` entries to exclude `.env` files.
 
 ---
 
-## Demo accounts (seeded)
-
-Seed creates sample accounts for quick testing (password in seed script: `password123`):
-
-- Admin: username `jmwangi` — john.mwangi@kra.go.ke
-- Officer: username `jwanjiku` — jane.wanjiku@kra.go.ke
-- Employee: username `amwangi` — abel.mwangi@kra.go.ke
-
-Change these passwords before any public deployment.
-
----
-
 ## Running tests & linting
 
 - Backend: add Django tests and run `python manage.py test`
