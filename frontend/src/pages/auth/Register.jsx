@@ -65,38 +65,38 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F4F5F7] dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 px-4 py-8 sm:py-12 transition-colors">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4F5F7] font-sans text-slate-800 px-4 py-8 sm:py-12">
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-xl mx-auto">
         {/* Main Registration Card */}
-        <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-all">
+        <div className="w-full bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-100 relative overflow-hidden">
           {/* Top Red KRA Accent Border */}
           <div className="h-1.5 w-full bg-[#BA0C2F] absolute top-0 left-0"></div>
 
-          <div className="p-6 sm:p-9 pt-8 sm:pt-10">
+          <div className="p-6 sm:p-9 pt-9 sm:pt-10">
             {/* KRA Official Logo */}
-            <div className="flex justify-center mb-5">
-              <KraLogo size="lg" center />
+            <div className="flex justify-center mb-6">
+              <KraLogo height={52} />
             </div>
 
-            {/* Department / System Subtitle */}
+            {/* Subtitle */}
             <div className="text-center mb-6">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 block">
-                ICT ASSET & DIGITAL CLEARANCE SYSTEM
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400 block">
+                STAFF ONBOARDING & REGISTRATION PORTAL
               </span>
             </div>
 
             {/* Header */}
             <div className="mb-6 text-left">
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                Staff Onboarding & Registration
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                Create Account
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Enter your official KRA employment details to create your access account.
               </p>
             </div>
 
             {error && (
-              <div className="mb-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
+              <div className="mb-5 bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-lg font-medium">
                 {error}
               </div>
             )}
@@ -106,7 +106,7 @@ export default function Register() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -116,13 +116,13 @@ export default function Register() {
                     placeholder="e.g. Kariuki Mwangi"
                     value={formData.full_name}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   />
                 </div>
 
                 {/* Staff / Employee ID */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Staff Number
                   </label>
                   <input
@@ -132,7 +132,7 @@ export default function Register() {
                     placeholder="e.g. KRA-10492"
                     value={formData.employee_id}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   />
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function Register() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Email Address */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Official Email
                   </label>
                   <input
@@ -150,13 +150,13 @@ export default function Register() {
                     placeholder="kariuki@kra.go.ke"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   />
                 </div>
 
                 {/* Phone Number */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Mobile Phone
                   </label>
                   <input
@@ -165,7 +165,7 @@ export default function Register() {
                     placeholder="+254 7XX XXX XXX"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   />
                 </div>
               </div>
@@ -173,14 +173,14 @@ export default function Register() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Station */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Duty Station
                   </label>
                   <select
                     name="station"
                     value={formData.station}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   >
                     <option value="Times Tower - Nairobi">Times Tower - Nairobi</option>
                     <option value="Mombasa Port">Mombasa Port</option>
@@ -194,14 +194,14 @@ export default function Register() {
 
                 {/* Department */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Department
                   </label>
                   <select
                     name="department"
                     value={formData.department}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                   >
                     <option value="ICT Department">ICT Department</option>
                     <option value="Domestic Taxes">Domestic Taxes</option>
@@ -215,7 +215,7 @@ export default function Register() {
               {/* Password Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Password
                   </label>
                   <div className="relative">
@@ -226,12 +226,12 @@ export default function Register() {
                       placeholder="••••••••"
                       value={formData.password}
                       onChange={handleChange}
-                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
                     >
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -239,7 +239,7 @@ export default function Register() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Confirm Password
                   </label>
                   <div className="relative">
@@ -250,12 +250,12 @@ export default function Register() {
                       placeholder="••••••••"
                       value={formData.confirm_password}
                       onChange={handleChange}
-                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
                     >
                       {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -265,7 +265,7 @@ export default function Register() {
 
               {/* Password strength mini checklist */}
               {formData.password && (
-                <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800 text-[11px] grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-300">
+                <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 text-[11px] grid grid-cols-2 gap-2 text-slate-600">
                   <div className="flex items-center gap-1.5">
                     {passwordChecks.minLength ? (
                       <CheckCircle2 size={13} className="text-emerald-600" />
@@ -299,7 +299,7 @@ export default function Register() {
 
               {/* Policy acknowledgment */}
               <div className="pt-2">
-                <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
                   <input
                     type="checkbox"
                     name="agree_terms"
@@ -325,14 +325,14 @@ export default function Register() {
             </form>
 
             {/* Official KRA Security Disclaimer Box */}
-            <div className="mt-6 p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-xl text-center">
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+            <div className="mt-6 p-3.5 bg-slate-50 border border-slate-100 rounded-xl text-center">
+              <p className="text-[11px] text-slate-600 font-medium">
                 All staff registrations are verified against the <span className="font-bold">KRA HR & ICT Directory</span>.
               </p>
             </div>
 
             {/* Sign in link */}
-            <div className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-5 text-center text-xs text-slate-500">
               Already have an account?{" "}
               <Link
                 to="/login"
@@ -345,7 +345,7 @@ export default function Register() {
         </div>
 
         {/* Footer */}
-        <div className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-6 text-center text-[11px] text-slate-400">
           © Kenya Revenue Authority 2026 · SmartAsset & Clearance Management System
         </div>
       </div>
