@@ -45,13 +45,13 @@ export default function Login() {
           <div className="p-7 sm:p-9 pt-9 sm:pt-10">
             {/* Authentic KRA Official Logo */}
             <div className="flex justify-center mb-6">
-              <KraLogo height={52} />
+              <KraLogo emblemHeight={46} />
             </div>
 
-            {/* Department / Subtitle */}
+            {/* Department / Subtitle - Accurate to SmartAsset project */}
             <div className="text-center mb-6">
               <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400 block">
-                ICT NETWORK OPERATIONS CENTRE
+                ICT ASSET MANAGEMENT & DIGITAL CLEARANCE SYSTEM
               </span>
             </div>
 
@@ -67,7 +67,7 @@ export default function Login() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Staff Number */}
+              {/* Staff Number / Email */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Staff Number
@@ -201,7 +201,7 @@ export default function Login() {
 
         {/* Footer Below Card */}
         <div className="mt-5 text-center text-[11px] text-slate-400">
-          © Kenya Revenue Authority 2026 · AI Network Incident Diagnostics
+          © Kenya Revenue Authority 2026 · SmartAsset Assistance & Digital Clearance System
         </div>
       </div>
     </div>
