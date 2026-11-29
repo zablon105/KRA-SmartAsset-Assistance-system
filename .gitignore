@@ -27,3 +27,7 @@ npm-debug.log*
 # IDE specific
 .idea/
 *.iml
+token.txt
+backend/dump_errors.txt
+backend/local_dump.json
+backend/test_email_auth.py
