@@ -2,10 +2,15 @@ import React from "react";
 
 /**
  * Official Kenya Revenue Authority (KRA) Logo Component.
- * Combines the authentic vector Lion emblem with complete, unclipped
- * official KRA corporate typography ("KENYA REVENUE AUTHORITY").
+ * Supports rendering the vector lion emblem alone (e.g. for sidebar badges)
+ * or paired with full official typography ("KENYA REVENUE AUTHORITY").
  */
-export default function KraLogo({ className = "", emblemHeight = 44 }) {
+export default function KraLogo({
+  className = "",
+  emblemHeight = 44,
+  showWordmark = true,
+  wordmarkColor = "text-slate-900",
+}) {
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
       {/* Official Vector KRA Lion Emblem */}
@@ -30,21 +35,23 @@ export default function KraLogo({ className = "", emblemHeight = 44 }) {
         />
       </svg>
 
-      {/* Official Typography */}
-      <div className="flex flex-col justify-center text-left leading-none">
-        <span
-          className="text-sm sm:text-base font-black tracking-wider text-slate-900 uppercase"
-          style={{ fontFamily: "'Cinzel', 'Trajan Pro', 'Georgia', serif, system-ui" }}
-        >
-          KENYA REVENUE
-        </span>
-        <span
-          className="text-[11px] sm:text-xs font-bold tracking-[0.26em] text-slate-900 uppercase mt-0.5"
-          style={{ fontFamily: "'Cinzel', 'Trajan Pro', 'Georgia', serif, system-ui" }}
-        >
-          AUTHORITY
-        </span>
-      </div>
+      {/* Official Typography (hidden if showWordmark is false) */}
+      {showWordmark && (
+        <div className="flex flex-col justify-center text-left leading-none">
+          <span
+            className={`text-sm sm:text-base font-black tracking-wider ${wordmarkColor} uppercase`}
+            style={{ fontFamily: "'Cinzel', 'Trajan Pro', 'Georgia', serif, system-ui" }}
+          >
+            KENYA REVENUE
+          </span>
+          <span
+            className={`text-[11px] sm:text-xs font-bold tracking-[0.26em] ${wordmarkColor} uppercase mt-0.5`}
+            style={{ fontFamily: "'Cinzel', 'Trajan Pro', 'Georgia', serif, system-ui" }}
+          >
+            AUTHORITY
+          </span>
+        </div>
+      )}
     </div>
   );
 }

@@ -67,8 +67,8 @@ export default function Sidebar({ mobileOpen = false, onCloseMobile = () => {} }
       {/* Brand Header */}
       <div className="px-5 py-5 border-b border-red-800/60 bg-gradient-to-r from-[#d91424] to-[#b91c1c] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shrink-0">
-            <KraLogo size="xs" showWordmark={false} />
+          <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
+            <KraLogo emblemHeight={28} showWordmark={false} />
           </div>
           <div>
             <h1 className="text-xs font-black text-white uppercase tracking-wider leading-tight">
