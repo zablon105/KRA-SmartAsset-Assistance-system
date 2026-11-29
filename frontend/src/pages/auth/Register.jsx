@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router";
-import { User, Mail, Lock, Eye, EyeOff, Shield, Phone, CreditCard, UserPlus, CheckCircle2, Circle } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck, CheckCircle2, Circle } from "lucide-react";
+import KraLogo from "../../components/KraLogo";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -9,8 +10,8 @@ export default function Register() {
     full_name: "",
     employee_id: "",
     email: "",
-    department: "",
-    station: "",
+    department: "ICT Department",
+    station: "Times Tower - Nairobi",
     phone: "",
     role: "employee",
     password: "",
@@ -31,7 +32,6 @@ export default function Register() {
       hasUpper: /[A-Z]/.test(pwd),
       hasLower: /[a-z]/.test(pwd),
       hasNumber: /[0-9]/.test(pwd),
-      hasSpecial: /[^A-Za-z0-9]/.test(pwd),
     };
   }, [formData.password]);
 
@@ -53,7 +53,7 @@ export default function Register() {
     }
 
     if (!formData.agree_terms) {
-      setError("Please agree to the Terms of Service and Privacy Policy.");
+      setError("Please acknowledge the KRA ICT Equipment & Asset Usage Policy.");
       return;
     }
 
@@ -65,353 +65,290 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100">
-      {/* Top Header Bar */}
-      <header className="px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs">
-        {/* KRA Emblem Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 via-amber-500 to-emerald-700 p-0.5 flex items-center justify-center shadow-md shrink-0">
-            <div className="w-full h-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center font-black text-red-600 text-xs tracking-tighter">
-              KRA
-            </div>
-          </div>
-          <div>
-            <h1 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider leading-tight">
-              KENYA REVENUE <span className="text-amber-500 font-extrabold">AUTHORITY</span>
-            </h1>
-          </div>
-        </div>
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4F5F7] dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 px-4 py-8 sm:py-12 transition-colors">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-xl mx-auto">
+        {/* Main Registration Card */}
+        <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-all">
+          {/* Top Red KRA Accent Border */}
+          <div className="h-1.5 w-full bg-[#BA0C2F] absolute top-0 left-0"></div>
 
-        {/* System Subtitle */}
-        <div className="text-right">
-          <span className="text-xs font-bold text-[#007a3d] dark:text-emerald-400 block tracking-tight">
-            ICT Asset Management & Digital Clearance System
-          </span>
-        </div>
-      </header>
-
-      {/* Form Container Card */}
-      <main className="max-w-2xl w-full mx-auto my-auto p-4 md:p-6">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden">
-          
-          <div className="text-center mb-6">
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-1">
-              Create an Account
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              Fill in the details to create your account
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-            {/* Row 1: Full Names & Employee ID */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Full Names
-                </label>
-                <div className="relative">
-                  <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    name="full_name"
-                    placeholder="Enter your full names"
-                    value={formData.full_name}
-                    onChange={handleChange}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Employee ID
-                </label>
-                <div className="relative">
-                  <CreditCard size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    name="employee_id"
-                    placeholder="Enter employee ID"
-                    value={formData.employee_id}
-                    onChange={handleChange}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                    required
-                  />
-                </div>
-              </div>
+          <div className="p-6 sm:p-9 pt-8 sm:pt-10">
+            {/* KRA Official Logo */}
+            <div className="flex justify-center mb-5">
+              <KraLogo size="lg" center />
             </div>
 
-            {/* Row 2: Email Address */}
-            <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Enter your work email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Row 3: Department & Station/Location */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Department
-                </label>
-                <select
-                  name="department"
-                  value={formData.department}
-                  onChange={handleChange}
-                  className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                  required
-                >
-                  <option value="">Select department</option>
-                  <option value="Domestic Taxes">Domestic Taxes</option>
-                  <option value="Customs & Border Control">Customs & Border Control</option>
-                  <option value="ICT & Infrastructure">ICT & Infrastructure</option>
-                  <option value="Investigations & Enforcement">Investigations & Enforcement</option>
-                  <option value="Human Resources">Human Resources</option>
-                  <option value="Finance & Accounting">Finance & Accounting</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Station/Location
-                </label>
-                <select
-                  name="station"
-                  value={formData.station}
-                  onChange={handleChange}
-                  className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                  required
-                >
-                  <option value="">Select station</option>
-                  <option value="Times Tower HQ (Nairobi)">Times Tower HQ (Nairobi)</option>
-                  <option value="Mombasa Port & Regional">Mombasa Port & Regional</option>
-                  <option value="Kisumu Regional Office">Kisumu Regional Office</option>
-                  <option value="Eldoret Regional Office">Eldoret Regional Office</option>
-                  <option value="Nakuru Station">Nakuru Station</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Row 4: Phone Number & Role */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Phone Number
-                </label>
-                <div className="relative">
-                  <Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Enter phone number"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Role
-                </label>
-                <select
-                  name="role"
-                  value={formData.role}
-                  onChange={handleChange}
-                  className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                  required
-                >
-                  <option value="employee">Select role (Employee)</option>
-                  <option value="employee">Tax / Customs Employee</option>
-                  <option value="officer">ICT Officer</option>
-                  <option value="admin">System Administrator</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Row 5: Password & Confirm Password */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Password
-                </label>
-                <div className="relative">
-                  <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    placeholder="Create a password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Confirm Password
-                </label>
-                <div className="relative">
-                  <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    name="confirm_password"
-                    placeholder="Confirm your password"
-                    value={formData.confirm_password}
-                    onChange={handleChange}
-                    className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                  >
-                    {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Password Validation Box */}
-            <div className="bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 rounded-xl p-4 my-3 text-[11px]">
-              <span className="font-bold text-slate-800 dark:text-slate-200 block mb-2">
-                Password must contain:
+            {/* Department / System Subtitle */}
+            <div className="text-center mb-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 block">
+                ICT ASSET & DIGITAL CLEARANCE SYSTEM
               </span>
-              <div className="grid grid-cols-2 gap-2 text-slate-700 dark:text-slate-300">
-                <div className="flex items-center gap-1.5">
-                  {passwordChecks.minLength ? (
-                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  ) : (
-                    <Circle size={14} className="text-slate-400 shrink-0" />
-                  )}
-                  <span>At least 8 characters</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  {passwordChecks.hasUpper ? (
-                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  ) : (
-                    <Circle size={14} className="text-slate-400 shrink-0" />
-                  )}
-                  <span>One uppercase letter</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  {passwordChecks.hasLower ? (
-                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  ) : (
-                    <Circle size={14} className="text-slate-400 shrink-0" />
-                  )}
-                  <span>One lowercase letter</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  {passwordChecks.hasNumber ? (
-                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  ) : (
-                    <Circle size={14} className="text-slate-400 shrink-0" />
-                  )}
-                  <span>One number</span>
-                </div>
-
-                <div className="flex items-center gap-1.5 col-span-2">
-                  {passwordChecks.hasSpecial ? (
-                    <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                  ) : (
-                    <Circle size={14} className="text-slate-400 shrink-0" />
-                  )}
-                  <span>One special character</span>
-                </div>
-              </div>
             </div>
 
-            {/* Checkbox: Terms */}
-            <div className="flex items-center gap-2 pt-1">
-              <input
-                id="agree_terms"
-                type="checkbox"
-                name="agree_terms"
-                checked={formData.agree_terms}
-                onChange={handleChange}
-                className="rounded border-slate-300 text-[#007a3d] focus:ring-[#007a3d]"
-              />
-              <label htmlFor="agree_terms" className="text-slate-600 dark:text-slate-400 font-medium">
-                I agree to the{" "}
-                <a href="#" className="text-[#007a3d] dark:text-emerald-400 font-bold hover:underline">
-                  Terms of Service
-                </a>{" "}
-                and{" "}
-                <a href="#" className="text-[#007a3d] dark:text-emerald-400 font-bold hover:underline">
-                  Privacy Policy
-                </a>
-              </label>
+            {/* Header */}
+            <div className="mb-6 text-left">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Staff Onboarding & Registration
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Enter your official KRA employment details to create your access account.
+              </p>
             </div>
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 text-red-600 text-xs p-3 rounded-lg font-medium">
+              <div className="mb-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
                 {error}
               </div>
             )}
 
-            {/* Primary Create Account Button */}
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full py-2.5 bg-[#005d32] hover:bg-[#004d25] text-white font-bold text-xs rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2"
-            >
-              <UserPlus size={16} />
-              {submitting ? "Creating Account..." : "Create Account"}
-            </button>
+            {/* Registration Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Full Name */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="full_name"
+                    required
+                    placeholder="e.g. Kariuki Mwangi"
+                    value={formData.full_name}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  />
+                </div>
 
-            <p className="text-center text-slate-500 pt-2">
+                {/* Staff / Employee ID */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Staff Number
+                  </label>
+                  <input
+                    type="text"
+                    name="employee_id"
+                    required
+                    placeholder="e.g. KRA-10492"
+                    value={formData.employee_id}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Email Address */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Official Email
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="kariuki@kra.go.ke"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  />
+                </div>
+
+                {/* Phone Number */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Mobile Phone
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+254 7XX XXX XXX"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Station */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Duty Station
+                  </label>
+                  <select
+                    name="station"
+                    value={formData.station}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  >
+                    <option value="Times Tower - Nairobi">Times Tower - Nairobi</option>
+                    <option value="Mombasa Port">Mombasa Port</option>
+                    <option value="Eldoret Office">Eldoret Office</option>
+                    <option value="Kisumu Regional">Kisumu Regional</option>
+                    <option value="Nakuru Station">Nakuru Station</option>
+                    <option value="JKIA Airport">JKIA Airport</option>
+                    <option value="Malaba Border">Malaba Border</option>
+                  </select>
+                </div>
+
+                {/* Department */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Department
+                  </label>
+                  <select
+                    name="department"
+                    value={formData.department}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  >
+                    <option value="ICT Department">ICT Department</option>
+                    <option value="Domestic Taxes">Domestic Taxes</option>
+                    <option value="Customs & Border Control">Customs & Border Control</option>
+                    <option value="Intelligence & Strategic Operations">Intelligence & Strategic Operations</option>
+                    <option value="Corporate Support Services">Corporate Support Services</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Password Fields */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      required
+                      placeholder="••••••••"
+                      value={formData.password}
+                      onChange={handleChange}
+                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    >
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Confirm Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showConfirmPassword ? "text" : "password"}
+                      name="confirm_password"
+                      required
+                      placeholder="••••••••"
+                      value={formData.confirm_password}
+                      onChange={handleChange}
+                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    >
+                      {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Password strength mini checklist */}
+              {formData.password && (
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800 text-[11px] grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center gap-1.5">
+                    {passwordChecks.minLength ? (
+                      <CheckCircle2 size={13} className="text-emerald-600" />
+                    ) : (
+                      <Circle size={13} className="text-slate-400" />
+                    )}
+                    <span>8+ characters</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {passwordChecks.hasUpper && passwordChecks.hasLower ? (
+                      <CheckCircle2 size={13} className="text-emerald-600" />
+                    ) : (
+                      <Circle size={13} className="text-slate-400" />
+                    )}
+                    <span>Upper & lowercase</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {passwordChecks.hasNumber ? (
+                      <CheckCircle2 size={13} className="text-emerald-600" />
+                    ) : (
+                      <Circle size={13} className="text-slate-400" />
+                    )}
+                    <span>Contains number</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck size={13} className="text-[#BA0C2F]" />
+                    <span>KRA Domain Auth</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Policy acknowledgment */}
+              <div className="pt-2">
+                <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="agree_terms"
+                    checked={formData.agree_terms}
+                    onChange={handleChange}
+                    className="mt-0.5 rounded border-slate-300 text-[#BA0C2F] focus:ring-[#BA0C2F]"
+                  />
+                  <span>
+                    I confirm that I am a recognized employee of Kenya Revenue Authority and agree to comply with the{" "}
+                    <span className="font-semibold text-[#BA0C2F]">KRA ICT Security & Asset Policy</span>.
+                  </span>
+                </label>
+              </div>
+
+              {/* Submit CTA */}
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full py-2.5 sm:py-3 bg-[#BA0C2F] hover:bg-[#A00A27] active:bg-[#8A0921] text-white font-semibold text-sm rounded-lg shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer disabled:opacity-60"
+              >
+                {submitting ? "Registering..." : "Create Account"}
+              </button>
+            </form>
+
+            {/* Official KRA Security Disclaimer Box */}
+            <div className="mt-6 p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-xl text-center">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                All staff registrations are verified against the <span className="font-bold">KRA HR & ICT Directory</span>.
+              </p>
+            </div>
+
+            {/* Sign in link */}
+            <div className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
               Already have an account?{" "}
-              <Link to="/login" className="text-[#007a3d] dark:text-emerald-400 font-bold hover:underline">
-                Sign in
+              <Link
+                to="/login"
+                className="text-[#BA0C2F] font-bold hover:underline transition-colors ml-1"
+              >
+                Sign In
               </Link>
-            </p>
-          </form>
-
-          {/* Bottom Security Trust Badge */}
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-[11px] text-slate-500 flex items-center justify-center gap-1.5 font-medium">
-            <Shield size={14} className="text-emerald-600" />
-            All your information is secure and encrypted
+            </div>
           </div>
-
-          {/* Bottom Curved Gold Stripe */}
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-amber-400"></div>
         </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="py-3 text-center text-[10px] text-slate-400 border-t border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950 font-medium">
-        © 2025 Kenya Revenue Authority. All rights reserved.
-      </footer>
+        {/* Footer */}
+        <div className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          © Kenya Revenue Authority 2026 · SmartAsset & Clearance Management System
+        </div>
+      </div>
     </div>
   );
 }

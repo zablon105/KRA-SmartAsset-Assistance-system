@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { Lock, CheckCircle2, Info } from "lucide-react";
+import { Eye, EyeOff, CheckCircle2, ArrowLeft } from "lucide-react";
+import KraLogo from "../../components/KraLogo";
 
 export default function ResetPassword() {
   const { uid, token } = useParams();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -20,127 +22,137 @@ export default function ResetPassword() {
       return;
     }
 
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters long.");
+      return;
+    }
+
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
       setSuccess(true);
-    }, 1000);
+    }, 900);
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100">
-      <header className="px-6 py-4 bg-[#005d32] dark:bg-emerald-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shadow-md shrink-0">
-            <Lock size={24} className="text-white" />
-          </div>
-          <div>
-            <h1 className="text-xs font-black text-white uppercase tracking-wider leading-tight">
-              KENYA REVENUE <span className="text-emerald-300 font-extrabold">AUTHORITY</span>
-            </h1>
-          </div>
-        </div>
-        <div className="text-right">
-          <span className="text-xs font-bold text-emerald-200 block tracking-tight">
-            ICT Asset Management & Digital Clearance System
-          </span>
-        </div>
-      </header>
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4F5F7] dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 px-4 py-8 sm:py-12 transition-colors">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto">
+        <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-all">
+          {/* Top Red KRA Accent Border */}
+          <div className="h-1.5 w-full bg-[#BA0C2F] absolute top-0 left-0"></div>
 
-      <main className="max-w-md w-full mx-auto my-auto p-4">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden text-center">
-          <div className="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-emerald-100 dark:bg-emerald-950/50 animate-pulse"></div>
-            <div className="w-16 h-16 rounded-full bg-[#005d32] text-white flex items-center justify-center shadow-lg border-2 border-emerald-400 z-10">
-              <Lock size={32} />
+          <div className="p-7 sm:p-9 pt-8 sm:pt-10">
+            {/* KRA Official Logo */}
+            <div className="flex justify-center mb-6">
+              <KraLogo size="lg" center />
             </div>
-          </div>
 
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
-            Reset Your Password
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto mb-6 font-medium">
-            Set a new password for your account. For security, this link expires after one use.
-          </p>
+            <div className="text-center mb-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 block">
+                SECURITY CREDENTIAL UPDATE
+              </span>
+            </div>
 
-          {success ? (
-            <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 rounded-xl p-5 text-left mb-4">
-              <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300 text-xs mb-1">
-                <CheckCircle2 size={18} /> Password Reset Successful
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Your password has been updated. You can now sign in with your new credentials.
+            <div className="mb-6 text-left">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Set New Password
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Create a strong new password for your official KRA account.
               </p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 text-left">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  New Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="Create a new password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-4 pr-3 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition-all"
-                  required
-                />
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Confirm Password
-                </label>
-                <input
-                  type="password"
-                  placeholder="Confirm your password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-4 pr-3 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600 transition-all"
-                  required
-                />
+            {error && (
+              <div className="mb-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
+                {error}
               </div>
+            )}
 
-              {error && (
-                <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 text-red-600 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
-                  {error}
+            {success ? (
+              <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl p-5 mb-5 text-left">
+                <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300 text-xs mb-1.5">
+                  <CheckCircle2 size={16} /> Password Reset Complete!
                 </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-2.5 bg-[#005d32] hover:bg-[#004d25] text-white font-bold text-xs rounded-lg shadow-md hover:shadow-lg transition-all"
-              >
-                {submitting ? "Resetting Password..." : "Reset Password"}
-              </button>
-
-              <div className="block text-sm text-gray-500 mt-4 text-center hover:underline">
-                <Link to="/forgot-password" className="text-[#005d32] dark:text-emerald-300">
-                  Back to Forgot Password
+                <p className="text-[11px] text-emerald-700 dark:text-emerald-400 leading-relaxed mb-4">
+                  Your credentials have been securely updated. You can now sign in with your new password.
+                </p>
+                <Link
+                  to="/login"
+                  className="block w-full py-2.5 bg-[#BA0C2F] hover:bg-[#A00A27] text-white text-center font-bold text-xs rounded-lg transition-all"
+                >
+                  Proceed to Sign In
                 </Link>
               </div>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    New Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      required
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    >
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
+                </div>
 
-          <div className="mt-6 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 rounded-xl p-3.5 text-left flex items-start gap-2 text-xs">
-            <Info size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-            <p className="text-[11px] text-slate-600 dark:text-slate-300">
-              For best security, use a strong password and keep it private.
-            </p>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                    Confirm New Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-2.5 sm:py-3 bg-[#BA0C2F] hover:bg-[#A00A27] active:bg-[#8A0921] text-white font-semibold text-sm rounded-lg shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer disabled:opacity-60"
+                >
+                  {submitting ? "Updating..." : "Update Password"}
+                </button>
+
+                <div className="mt-4 text-center">
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  >
+                    <ArrowLeft size={14} /> Back to Sign In
+                  </Link>
+                </div>
+              </form>
+            )}
+
+            <div className="mt-6 p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-xl text-center">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                Password must contain at least 8 characters, with letters and numbers.
+              </p>
+            </div>
           </div>
-
-          <p className="text-center text-[11px] text-slate-400 mt-6">
-            Remember your password? {" "}
-            <Link to="/login" className="text-[#005d32] dark:text-emerald-300 font-bold hover:underline">
-              Sign in
-            </Link>
-          </p>
-
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-emerald-500"></div>
         </div>
-      </main>
+
+        <div className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          © Kenya Revenue Authority 2026 · SmartAsset & Clearance Management System
+        </div>
+      </div>
     </div>
   );
 }

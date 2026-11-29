@@ -2,9 +2,10 @@ import { NavLink, useLocation, useNavigate } from "react-router";
 import {
   LayoutGrid, Archive, ClipboardList, ShieldCheck,
   Wrench, BarChart2, Bell, Users, Settings, ArrowLeftRight,
-  QrCode, HardDrive, Shield, FileText, Database, Lock, User, LogOut
+  QrCode, HardDrive, Shield, FileText, Database, Lock, User, LogOut, X
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import KraLogo from "./KraLogo";
 
 const OFFICER_NAV = [
   { to: "/officer", label: "Dashboard", icon: LayoutGrid, exact: true },
@@ -41,7 +42,7 @@ const ADMIN_NAV = [
   { to: "/admin/profile", label: "Profile", icon: User },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onCloseMobile = () => {} }) {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -61,15 +62,13 @@ export default function Sidebar() {
     navigate("/login");
   };
 
-  return (
-    <aside className="w-64 shrink-0 h-screen sticky top-0 border-r border-slate-800 bg-[#0f172a] text-white flex flex-col shadow-xl z-20">
+  const navContent = (
+    <div className="flex flex-col h-full bg-[#0f172a] text-white">
       {/* Brand Header */}
-      <div className="px-5 py-5 border-b border-red-800/60 bg-gradient-to-r from-[#d91424] to-[#b91c1c]">
+      <div className="px-5 py-5 border-b border-red-800/60 bg-gradient-to-r from-[#d91424] to-[#b91c1c] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-lg shrink-0">
-            <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-black text-[#e11c24] text-lg tracking-tight">
-              KRA
-            </div>
+          <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shrink-0">
+            <KraLogo size="xs" showWordmark={false} />
           </div>
           <div>
             <h1 className="text-xs font-black text-white uppercase tracking-wider leading-tight">
@@ -77,10 +76,19 @@ export default function Sidebar() {
               <span className="text-amber-300 font-extrabold">AUTHORITY</span>
             </h1>
             <p className="text-[10px] text-red-100/90 font-medium mt-0.5 tracking-tight">
-              ICT Asset Management System
+              SmartAsset System
             </p>
           </div>
         </div>
+
+        {/* Mobile close button */}
+        <button
+          onClick={onCloseMobile}
+          className="lg:hidden p-1.5 rounded-lg bg-black/20 text-white hover:bg-black/40 transition-colors cursor-pointer"
+          aria-label="Close navigation"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* Navigation Links */}
@@ -90,6 +98,7 @@ export default function Sidebar() {
             key={to}
             to={to}
             end={exact}
+            onClick={onCloseMobile}
             className={({ isActive }) =>
               `flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all ${
                 isActive
@@ -99,11 +108,11 @@ export default function Sidebar() {
             }
           >
             <div className="flex items-center gap-3">
-              <Icon size={17} className="shrink-0" />
+              <Icon size={16} className="shrink-0" />
               <span>{label}</span>
             </div>
-            {badge !== undefined && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950 shadow-xs">
+            {badge && (
+              <span className="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-red-500/20 text-red-300 border border-red-500/40">
                 {badge}
               </span>
             )}
@@ -111,16 +120,58 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Footer / Logout */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/60">
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-red-600 hover:text-white transition-all group"
-        >
-          <LogOut size={17} className="group-hover:translate-x-0.5 transition-transform" />
-          <span>Logout</span>
-        </button>
+      {/* User Session Footer */}
+      <div className="p-3 border-t border-slate-800 bg-slate-900/60">
+        <div className="flex items-center justify-between p-2 rounded-lg bg-slate-800/50">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-full bg-red-600/30 border border-red-500/40 flex items-center justify-center font-bold text-amber-300 text-xs shrink-0">
+              {user?.username ? user.username.charAt(0).toUpperCase() : "K"}
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-white truncate">
+                {user?.first_name ? `${user.first_name} ${user.last_name}` : (user?.username || "Staff User")}
+              </p>
+              <p className="text-[10px] text-slate-400 capitalize truncate">
+                {user?.role || "Employee"}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={handleLogout}
+            className="p-1.5 rounded-md hover:bg-red-950/60 text-slate-400 hover:text-red-400 transition-colors shrink-0"
+            title="Log Out"
+            aria-label="Log Out"
+          >
+            <LogOut size={16} />
+          </button>
+        </div>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Sticky Sidebar (>= 1024px) */}
+      <aside className="hidden lg:flex w-64 shrink-0 h-screen sticky top-0 border-r border-slate-800 shadow-xl z-30">
+        {navContent}
+      </aside>
+
+      {/* Mobile Off-Canvas Drawer (< 1024px) */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop overlay */}
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            onClick={onCloseMobile}
+            aria-hidden="true"
+          />
+
+          {/* Drawer container */}
+          <div className="fixed inset-y-0 left-0 w-72 max-w-[85vw] shadow-2xl z-50 animate-in slide-in-from-left duration-200">
+            {navContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

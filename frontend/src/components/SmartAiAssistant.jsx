@@ -48,16 +48,17 @@ export default function SmartAiAssistant() {
       {/* Floating trigger button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-blue-700 via-indigo-700 to-amber-600 text-white font-medium shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-blue-700 via-indigo-700 to-amber-600 text-white font-medium shadow-xl hover:shadow-2xl hover:scale-105 transition-all cursor-pointer"
+        aria-label="Open Smart AI Assistant"
       >
-        <Sparkles size={18} className="animate-pulse text-amber-300" />
-        <span className="text-sm">Smart AI Assistant</span>
+        <Sparkles size={16} className="animate-pulse text-amber-300" />
+        <span className="text-xs sm:text-sm font-semibold">AI Assistant</span>
       </button>
 
       {/* AI Assistant Drawer Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-end p-4 bg-black/40 backdrop-blur-xs">
-          <div className="w-full sm:w-[440px] bg-slate-900 text-slate-100 rounded-2xl shadow-2xl border border-slate-700/80 overflow-hidden flex flex-col h-[520px]">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:p-4 bg-black/40 backdrop-blur-xs">
+          <div className="w-full sm:w-[440px] bg-slate-900 text-slate-100 rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-700/80 overflow-hidden flex flex-col h-[85vh] sm:h-[520px]">
             {/* Modal Header */}
             <div className="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-3">

@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
-import { Shield, Lock, User, Eye, EyeOff, CheckCircle2, LayoutGrid, HardDrive } from "lucide-react";
+import { Eye, EyeOff, Shield, LayoutGrid, HardDrive, ChevronDown, ChevronUp } from "lucide-react";
+import KraLogo from "../../components/KraLogo";
 
 export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [showDemoLogins, setShowDemoLogins] = useState(false);
   const { login, loginAsRole, error } = useAuth();
   const navigate = useNavigate();
 
@@ -21,225 +22,188 @@ export default function Login() {
       const userData = await login(username, password);
       navigate(roleHome[userData?.role] || "/employee");
     } catch {
-      // Login failed; error state is handled by AuthContext.
+      // Login failed; error is displayed by AuthContext
     } finally {
       setSubmitting(false);
     }
   };
 
-  // Demo mode for development/testing - bypass backend authentication
+  // Demo mode for testing without requiring credentials
   const handleQuickDemoLogin = (role) => {
     loginAsRole(role);
     navigate(roleHome[role] || "/employee");
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100">
-      {/* Top Header Bar */}
-      <header className="px-6 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs">
-        {/* KRA Emblem Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 via-amber-500 to-emerald-700 p-0.5 flex items-center justify-center shadow-md shrink-0">
-            <div className="w-full h-full bg-white dark:bg-slate-900 rounded-full flex items-center justify-center font-black text-red-600 text-xs tracking-tighter">
-              KRA
-            </div>
-          </div>
-          <div>
-            <h1 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider leading-tight">
-              KENYA REVENUE <span className="text-amber-500 font-extrabold">AUTHORITY</span>
-            </h1>
-          </div>
-        </div>
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4F5F7] dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 px-4 py-8 sm:py-12 transition-colors">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-md mx-auto">
+        {/* Main Sign-In Card */}
+        <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-all">
+          {/* Top Red KRA Accent Border */}
+          <div className="h-1.5 w-full bg-[#BA0C2F] absolute top-0 left-0"></div>
 
-        {/* System Subtitle */}
-        <div className="text-right">
-          <span className="text-xs font-bold text-[#e11c24] dark:text-red-400 block tracking-tight">
-            ICT Asset Management & Digital Clearance System
-          </span>
-        </div>
-      </header>
-
-      {/* Main Split Layout */}
-      <div className="flex-1 flex flex-col md:flex-row max-w-6xl w-full mx-auto my-auto p-4 md:p-8 gap-8 items-stretch">
-        
-        {/* Left Column: Dark KRA Hero Banner */}
-        <div className="w-full md:w-1/2 bg-gradient-to-br from-[#d91424] via-[#b91c1c] to-[#0f172a] text-white rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl min-h-[480px]">
-          {/* Subtle Grid Background Overlay */}
-          <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
-          <div className="absolute -left-20 -top-20 w-64 h-64 bg-red-500/20 rounded-full blur-3xl"></div>
-
-          {/* Central Glowing Shield Icon */}
-          <div className="my-auto text-center relative z-10 flex flex-col items-center">
-            <div className="relative mb-6">
-              <div className="w-24 h-24 rounded-full bg-white/10 border-2 border-amber-400/50 flex items-center justify-center animate-pulse">
-                <div className="w-16 h-16 rounded-full bg-[#e11c24] flex items-center justify-center text-amber-300 shadow-xl border border-amber-400/50">
-                  <Lock size={32} />
-                </div>
-              </div>
+          <div className="p-7 sm:p-9 pt-8 sm:pt-10">
+            {/* KRA Official Logo */}
+            <div className="flex justify-center mb-6">
+              <KraLogo size="lg" center />
             </div>
 
-            <h2 className="text-2xl font-black tracking-wide text-white mb-2">
-              <span className="text-amber-300 font-black">Secure.</span> Track. Manage.
-            </h2>
-            <p className="text-xs text-red-100/90 max-w-xs leading-relaxed font-medium">
-              Managing ICT assets, empowering productivity.
-            </p>
-          </div>
+            {/* Department / System Subtitle */}
+            <div className="text-center mb-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 block">
+                ICT ASSET & DIGITAL CLEARANCE CENTRE
+              </span>
+            </div>
 
+            {/* Sign In Header */}
+            <div className="mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Sign In
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Enter your KRA staff credentials to continue.
+              </p>
+            </div>
 
-          {/* Bottom Curved Gold Stripe */}
-          <div className="absolute bottom-0 left-0 right-0 h-2 bg-amber-400"></div>
-        </div>
-
-        {/* Right Column: Sign In Form */}
-        <div className="w-full md:w-1/2 bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between">
-          <div className="max-w-sm w-full mx-auto my-auto">
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-1">
-              Welcome Back! 👋
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 font-medium">
-              Sign in to your account to continue
-            </p>
-
+            {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Employee ID or Email */}
+              {/* Staff Number / Email */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Employee ID or Email
+                <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
+                  Staff Number
                 </label>
-                <div className="relative">
-                  <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    placeholder="Enter employee ID or email"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 transition-all"
-                    required
-                    autoFocus
-                  />
-                </div>
+                <input
+                  type="text"
+                  placeholder="e.g. jmwangi or kariuki@kra.go.ke"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
+                  required
+                  autoFocus
+                />
               </div>
 
               {/* Password */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type={showPassword ? "text" : "password"}
-                    placeholder="Enter your password"
+                    placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-9 pr-9 py-2.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-red-600/30 focus:border-red-600 transition-all"
+                    className="w-full px-3.5 pr-10 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#BA0C2F]/20 focus:border-[#BA0C2F] transition-all"
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
+
+                {/* Forgot Password Link */}
+                <div className="flex justify-end mt-1.5">
+                  <Link
+                    to="/forgot-password"
+                    className="text-xs font-medium text-[#BA0C2F] hover:text-[#900A25] hover:underline transition-colors"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
               </div>
 
-              {/* Options Row */}
-              <div className="flex items-center justify-between text-xs pt-1">
-                <label className="flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer font-medium">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-slate-300 text-[#e11c24] focus:ring-[#e11c24]"
-                  />
-                  Remember me
-                </label>
-              </div>
-
+              {/* Error Banner */}
               {error && (
-                <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 text-red-600 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
+                <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-400 text-xs p-3 rounded-lg font-medium">
                   {error}
                 </div>
               )}
 
-              {/* Primary Sign In Button */}
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 bg-[#e11c24] hover:bg-[#b91c1c] text-white font-bold text-xs rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 sm:py-3 bg-[#BA0C2F] hover:bg-[#A00A27] active:bg-[#8A0921] text-white font-semibold text-sm rounded-lg shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-60"
               >
-                <Lock size={16} />
                 {submitting ? "Signing In..." : "Sign In"}
               </button>
-
-              <div className="block text-sm text-gray-500 mt-4 text-center hover:underline">
-                <Link to="/forgot-password" className="text-[#e11c24] dark:text-red-400">
-                  Forgot password?
-                </Link>
-              </div>
-
-              {/* OR Divider */}
-              <div className="relative my-4 text-center">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200 dark:border-slate-800"></div>
-                </div>
-                <span className="relative bg-white dark:bg-slate-900 px-3 text-[10px] uppercase font-bold text-slate-400">
-                  Test Demo Accounts
-                </span>
-              </div>
-
-              {/* Demo Login Buttons */}
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleQuickDemoLogin("admin")}
-                  className="py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-lg transition-all flex flex-col items-center gap-1"
-                >
-                  <Shield size={14} />
-                  <span>Admin</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleQuickDemoLogin("officer")}
-                  className="py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition-all flex flex-col items-center gap-1"
-                >
-                  <LayoutGrid size={14} />
-                  <span>Officer</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleQuickDemoLogin("employee")}
-                  className="py-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs rounded-lg transition-all flex flex-col items-center gap-1"
-                >
-                  <HardDrive size={14} />
-                  <span>Employee</span>
-                </button>
-              </div>
             </form>
 
-            <div className="mt-6 text-center text-[11px] text-slate-500 flex items-center justify-center gap-1.5 font-medium">
-              <CheckCircle2 size={14} className="text-[#e11c24]" />
-              Secure access to KRA systems
+            {/* Official KRA Security Disclaimer Box */}
+            <div className="mt-6 p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-xl text-center">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                This system is for <span className="font-bold">authorised KRA ICT staff only</span>.
+              </p>
+              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">
+                Unauthorised access is a violation of KRA ICT Policy.
+              </p>
             </div>
 
-            <p className="text-center text-[11px] text-slate-400 mt-4">
-              Don't have an account?{" "}
-              <Link to="/register" className="text-[#e11c24] dark:text-red-400 font-bold hover:underline">
-                Sign up
+            {/* Account registration link */}
+            <div className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
+              New staff member?{" "}
+              <Link
+                to="/register"
+                className="text-[#BA0C2F] font-bold hover:underline transition-colors ml-1"
+              >
+                Register Account
               </Link>
-            </p>
+            </div>
+
+            {/* Collapsible Quick Demo Logins for Testing & Evaluation */}
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={() => setShowDemoLogins(!showDemoLogins)}
+                className="w-full flex items-center justify-between text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 py-1"
+              >
+                <span>Quick Demo Accounts (1-Click Test)</span>
+                {showDemoLogins ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              </button>
+
+              {showDemoLogins && (
+                <div className="grid grid-cols-3 gap-2 mt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleQuickDemoLogin("admin")}
+                    className="py-2 px-1 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 font-bold text-[11px] rounded-lg transition-all flex flex-col items-center gap-1 cursor-pointer"
+                  >
+                    <Shield size={14} />
+                    <span>Admin</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleQuickDemoLogin("officer")}
+                    className="py-2 px-1 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-bold text-[11px] rounded-lg transition-all flex flex-col items-center gap-1 cursor-pointer"
+                  >
+                    <LayoutGrid size={14} />
+                    <span>Officer</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleQuickDemoLogin("employee")}
+                    className="py-2 px-1 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-[11px] rounded-lg transition-all flex flex-col items-center gap-1 cursor-pointer"
+                  >
+                    <HardDrive size={14} />
+                    <span>Employee</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
+        {/* Footer Below Card */}
+        <div className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          © Kenya Revenue Authority 2026 · SmartAsset & Clearance Management System
+        </div>
       </div>
-
-      {/* Footer */}
-      <footer className="py-3 text-center text-[10px] text-slate-400 border-t border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950 font-medium">
-        © 2025 Kenya Revenue Authority. All rights reserved.
-      </footer>
     </div>
   );
 }
